@@ -23,6 +23,16 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(SENTENCE)
+    # Verify what was written: one sentence, inside the gate (1-280 chars).
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    if written != SENTENCE:
+        raise SystemExit("entry.txt differs from the sentence")
+    if not 1 <= len(written) <= 280:
+        raise SystemExit("entry.txt is %d chars, outside the 1-280 gate" % len(written))
+    if written.count(".") != 1 or written.strip() != written:
+        raise SystemExit("entry.txt is not exactly one clean sentence")
+    print("entry.txt: %d chars, one sentence" % len(written))
 
 
 if __name__ == "__main__":
